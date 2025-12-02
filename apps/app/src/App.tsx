@@ -1,0 +1,37 @@
+import { useState } from "react";
+import { Page1Lazy } from "./page1";
+import { Suspense } from "react";
+import reactLogo from "./assets/react.svg";
+import { someFunction } from "@workspace/modules/src/moduleA";
+import "./App.css";
+
+function App() {
+	const [count, setCount] = useState(0);
+
+	return (
+		<div className="App">
+			<div onClick={someFunction}>
+				<a href="https://reactjs.org" target="_blank" rel="noreferrer">
+					<img src={reactLogo} className="logo react" alt="React logo" />
+				</a>
+			</div>
+			<h1>Rspack + React + TypeScript</h1>
+			<div className="card">
+				<button type="button" onClick={() => setCount(count => count + 1)}>
+					count is {count}
+				</button>
+				<p>
+					Edit <code>src/App.tsx</code> and save to test HMR
+				</p>
+			</div>
+			<p className="read-the-docs">
+				Click on the Rspack and React logos to learn more
+			</p>
+			<Suspense fallback={<div>Loading...</div>}>
+				<Page1Lazy />
+			</Suspense>
+		</div>
+	);
+}
+
+export default App;
